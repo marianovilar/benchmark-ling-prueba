@@ -10,20 +10,45 @@ Esta ficha sigue la plantilla de «La escritura en tiempos de IA» (Vilar y Mald
 - **Documento de trabajo:** [421 - Vilar - Detección de IA](https://docs.google.com/document/d/16InpcDd5P_SA9Odebcz43fBFJzTwXZYQgpui2DukXUs/edit) (vacío al 7/12/2026)
 - **Preguntas guía:** ¿Cómo evolucionó la detección de IA? ¿Realmente funciona? ¿Qué tan importante es detectar la IA?
 
-## 1. Macroestructura [PROPUESTA]
+## 1. Macroestructura (acordada con el autor el 7/12/2026)
 
-Tesis posible: *un detector no lee un texto, estima una probabilidad, y el problema no es solo técnico sino de qué decisión se toma con ese número.* La pregunta «¿es IA?» suele tapar la pregunta «¿qué queremos saber de quien escribió?».
+**Tesis:** la detección técnica de la IA no es el problema central. Lo importante es redefinir nuestros objetivos y criterios de relevancia en el mundo de la escritura que se está abriendo. Para que la tesis no dependa de cuánto falle Pangram, conviene que se sostenga aun con un detector perfecto. La marca de agua de Anthropic sirve de ejemplo: detecta que Claude *procesó* un texto, no quién responde por él.
 
-1. **Apertura (≈200 p.):** el **caso Almadía** (*Donde el agua trabaja*: 99 % IA según Pangram, premio ratificado por «criterios humanos»), con capturas virales de *Frankenstein* «detectado como IA» que en realidad venían de otro programa. Alternativa o complemento: el ejercicio de clase de pasar tres textos (uno propio, uno generado y uno híbrido) por un detector. Se plantea la pregunta.
-2. **Un problema viejo con ropa nueva (≈300 p.):** estilometría desde el siglo XIX y atribución de autoría. Diferencia con un benchmark: el benchmark tiene clave de respuestas; el detector no, porque solo está el texto.
-3. **Tres generaciones (≈500 p.):**
-   - Perplejidad: la hipótesis de que lo generado es «previsible». El clasificador de OpenAI se lanzó en 2023 y se retiró meses después por baja precisión.
-   - Clasificadores supervisados (GPTZero, Originality.ai, Turnitin) y el problema del *domain shift*: «un detector entrenado con los modelos de ayer mide los modelos de ayer».
-   - Detectores neuronales actuales (Pangram: *mirror prompts*, *hard negative mining*, la categoría de «texto asistido»).
-4. **La otra vía: marcas de agua (≈300 p.):** SynthID, y la marca de Anthropic desde agosto de 2026 junto con C2PA. Límites: acceso restringido (*private preview*), no todos los modelos la llevan, no sobrevive a reescritura ni traducción. Además, una marca prueba que Claude procesó el texto, no que lo escribió.
-5. **¿Funciona? (≈350 p.):** depende de qué detector y de qué texto. TextGuard no es Pangram. Los textos cortos fallan más que una novela entera. Falsos positivos frente a falsos negativos: no pesan igual ni se fabrican igual. El debate sobre el sesgo: Liang et al. 2023 (61 % de las redacciones TOEFL de no nativos marcadas como IA, con detectores de primera generación) frente a las cifras que reporta Pangram (0,0026 % de falsos positivos en español, según la empresa). Umbral de decisión. Texto híbrido: «ensamblado, pulido y barnizado». «Cabe destacar» no prueba nada.
-6. **¿Importa? (≈300 p.):** depende de para qué. En educación, el detector como «ciudad letrada estadística» (González-Patiño); conviene evaluar el proceso, no el producto. Autoría como *auctoritas*: responder por lo que se firma, no tipearlo (Vilar y Maldonado). Generar es barato y verificar no (Carrone).
-7. **Cierre (≈100 p.):** volver a la escena inicial. «La pregunta no es si el detector acierta, sino qué decisión tomaríamos con su resultado.»
+El autor escribe; Claude completa información y redacta transiciones cuando se le pide.
+
+1. **¿Qué revela un texto? (≈450 p.)**
+   - La lectura indicial busca connotaciones, sentidos ocultos e ideología implícita. Pero también se lee para atribuir autoría o denunciar lo apócrifo.
+   - Lorenzo Valla y la *Donación de Constantino* (1440): detecta un anacronismo, un latín que el documento no podía tener.
+   - Ginzburg, «Spie» (1979), y Morelli, que atribuía pinturas por orejas y uñas: los detalles que el autor hace sin pensar. Es la misma lógica de la estilometría con palabras funcionales.
+   - Estilometría digital. Quizás un gráfico de *stylo* (R), pero queda **en pausa** hasta tener un bosquejo más avanzado.
+   - El giro: la pregunta ya no es *qué* humano escribió el texto, sino *si* lo escribió un humano.
+   - El autor quiere empezar por la teoría; no hace falta otro gancho.
+2. **Breve historia de los detectores (≈400 p.)**, a partir del Slides:
+   - perplejidad y el clasificador de OpenAI (2023);
+   - clasificadores supervisados y *domain shift*;
+   - detectores neuronales (Pangram: *mirror prompts* y *hard negatives*);
+   - marcas de agua (SynthID; Anthropic con C2PA).
+3. **¿Funciona de hecho Pangram? (≈450 p.)** Con **experimentos propios** y resultados mixtos (ver el diseño abajo). Para el contexto: TextGuard no es Pangram, falsos positivos frente a falsos negativos, textos cortos frente a largos, Liang et al. 2023 frente a las cifras que reporta la empresa.
+4. **¿Queremos detectar IA? (≈700 p.)** Queda como sección única hasta escribirla; quizás después se divida.
+   - El caso Almadía y la lectura de Brunella: el mejor «detector» fue una lectora con criterio, y lo que detectó fue mala literatura. ¿Buscamos detectar IA o detectar calidad?
+   - Enseñanza: allí el esfuerzo importa y conviene evaluar el proceso, no el producto (González-Patiño; Bastani et al. 2025).
+   - El mundo académico-científico, más dudoso: allí importa la validez de los resultados. «Generar se volvió barato. Verificar, no» (Carrone).
+   - **Cierre con la distinción entre agentividad y *auctoritas*** (Vilar y Maldonado 2026). Un detector, en el mejor de los casos, informa sobre la *agentividad*, es decir, quién o qué produjo materialmente el texto. Lo que nos importa socialmente es la *auctoritas*: quién puede decir «esto lo sostengo yo» y responder por ello. De ahí el pedido de redefinir objetivos y criterios de relevancia.
+
+### Diseño de los experimentos de la sección 3 [PROPUESTA]
+
+Corpus en tres categorías, como el ejercicio D del Slides, más variables de control:
+
+| Categoría | Fuente | Qué se espera |
+|---|---|---|
+| Humano | Textos de alumnos (con consentimiento y anonimizados) | ¿Hay falsos positivos? |
+| Generado | Textos producidos para la ocasión, con las mismas consignas que los alumnos; en lo posible con dos o tres modelos distintos | ¿Hay falsos negativos? ¿Cambia algo entre modelos? |
+| Humano corregido con IA | Textos propios del autor revisados con IA | ¿Qué hace el detector con el caso híbrido, que es la categoría más interesante? |
+
+- **Variables a cruzar:** la extensión (un párrafo frente a un texto completo, porque Pangram declara rendir peor con textos cortos) y, si da el tiempo, una versión generada y luego editada a mano.
+- **Registro:** la categoría y el porcentaje que devuelve Pangram para cada texto. Si se puede, contrastar con GPTZero para el punto «no todos los detectores son iguales».
+- **Para el artículo:** no hace falta estadística formal. Bastan una tabla chica o dos o tres casos contados con detalle, y la honestidad sobre el tamaño de la muestra.
+- **Cuidado:** subir textos de alumnos a un servicio externo requiere su consentimiento. Pangram dice en su política que no entrena con lo que se analiza, pero conviene mencionarlo en la nota.
 
 ## 2. Relevancia en contexto [PROPUESTA]
 
