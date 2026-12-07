@@ -14,14 +14,14 @@ Esta ficha sigue la plantilla de «La escritura en tiempos de IA» (Vilar y Mald
 
 Tesis posible: *un detector no lee un texto, estima una probabilidad, y el problema no es solo técnico sino de qué decisión se toma con ese número.* La pregunta «¿es IA?» suele tapar la pregunta «¿qué queremos saber de quien escribió?».
 
-1. **Apertura (≈200 p.):** una escena concreta: un docente frente a un «87 % IA», o el ejercicio de clase de pasar tres textos (uno propio, uno generado y uno híbrido) por un detector. Se plantea la pregunta.
+1. **Apertura (≈200 p.):** el **caso Almadía** (*Donde el agua trabaja*: 99 % IA según Pangram, premio ratificado por «criterios humanos»), con capturas virales de *Frankenstein* «detectado como IA» que en realidad venían de otro programa. Alternativa o complemento: el ejercicio de clase de pasar tres textos (uno propio, uno generado y uno híbrido) por un detector. Se plantea la pregunta.
 2. **Un problema viejo con ropa nueva (≈300 p.):** estilometría desde el siglo XIX y atribución de autoría. Diferencia con un benchmark: el benchmark tiene clave de respuestas; el detector no, porque solo está el texto.
 3. **Tres generaciones (≈500 p.):**
    - Perplejidad: la hipótesis de que lo generado es «previsible». El clasificador de OpenAI se lanzó en 2023 y se retiró meses después por baja precisión.
    - Clasificadores supervisados (GPTZero, Originality.ai, Turnitin) y el problema del *domain shift*: «un detector entrenado con los modelos de ayer mide los modelos de ayer».
    - Detectores neuronales actuales (Pangram: *mirror prompts*, *hard negative mining*, la categoría de «texto asistido»).
 4. **La otra vía: marcas de agua (≈300 p.):** SynthID, y la marca de Anthropic desde agosto de 2026 junto con C2PA. Límites: acceso restringido (*private preview*), no todos los modelos la llevan, no sobrevive a reescritura ni traducción. Además, una marca prueba que Claude procesó el texto, no que lo escribió.
-5. **¿Funciona? (≈350 p.):** falsos positivos y a quién afectan (Liang et al. 2023: 61 % de las redacciones TOEFL de no nativos marcadas como IA). Umbral de decisión. Texto híbrido. Para el español, menos datos de entrenamiento. «Cabe destacar» no prueba nada.
+5. **¿Funciona? (≈350 p.):** depende de qué detector y de qué texto. TextGuard no es Pangram. Los textos cortos fallan más que una novela entera. Falsos positivos frente a falsos negativos: no pesan igual ni se fabrican igual. El debate sobre el sesgo: Liang et al. 2023 (61 % de las redacciones TOEFL de no nativos marcadas como IA, con detectores de primera generación) frente a las cifras que reporta Pangram (0,0026 % de falsos positivos en español, según la empresa). Umbral de decisión. Texto híbrido: «ensamblado, pulido y barnizado». «Cabe destacar» no prueba nada.
 6. **¿Importa? (≈300 p.):** depende de para qué. En educación, el detector como «ciudad letrada estadística» (González-Patiño); conviene evaluar el proceso, no el producto. Autoría como *auctoritas*: responder por lo que se firma, no tipearlo (Vilar y Maldonado). Generar es barato y verificar no (Carrone).
 7. **Cierre (≈100 p.):** volver a la escena inicial. «La pregunta no es si el detector acierta, sino qué decisión tomaríamos con su resultado.»
 
@@ -84,9 +84,42 @@ https://www.421.news/es/noviembre-de-2026-el-mes-en-que-se-acelero-la-historia/
 - Los modelos de pesos abiertos que corren en una PC (Inkling 2 Mini) **no llevan marcas de agua de proveedor**, lo que limita el *watermarking* como solución general (inferencia nuestra, no del artículo).
 - Uso sugerido: una o dos referencias para dar contexto de época, no más.
 
+### Art. 4: «acerca de la situación del intelectual latinoamericano» (Substack *Qué vergüenza*, firma «brunella», 7/11/2026, con nota agregada el 10/11)
+https://www.queverguenza.com/p/acerca-de-la-situacion-del-intelectual
+
+**El caso Almadía.** *El País* publicó que la novela premiada *Donde el agua trabaja*, de David Silva Rojas, había sido escrita en un 99 % por IA según Pangram. Pangram también dio 97 % IA para una entrevista del autor, 80 % para un ensayo sobre la génesis de la novela y 83 % para el post en el que se defendía. Almadía ratificó el premio con «criterios humanos», sin publicar los materiales que examinó.
+
+**La autora:** peruana, con familia de Ayacucho e Ica, y periodista de tecnología en San Francisco. Defiende a Pangram y critica la reacción de los escritores latinoamericanos («ignorancia», «oscurantismo», comparable al movimiento antivacunas).
+
+**Argumentos sobre la detección (centrales para la nota):**
+- Las capturas virales de «Frankenstein marcado como IA» venían de **TextGuard**, no de Pangram. Según una investigación de AFP, TextGuard marca textos humanos como IA para después cobrar por «humanizarlos». El argumento: no todos los detectores son iguales.
+- **Falsos negativos y falsos positivos:** mostrar textos de IA que Pangram no detecta no prueba que acuse a humanos. Los falsos negativos son mucho más fáciles de fabricar.
+- **Cifras de Pangram:** 0,37 % de falsos negativos y 0,0090 % de falsos positivos en pruebas internas «validadas por observadores externos». La *model card* 4.1 reporta 0,0026 % de falsos positivos en español. Son cifras de la empresa y conviene leerlas como tales.
+- Juan Francisco Herrerías pasó por Pangram *Frankenstein*, un ensayo de Patricio Pron, una antología «de robot» y una entrevista de Teresita Antazú. Todos salieron humanos menos el texto de Silva Rojas.
+- La autora sostiene que Pangram no discrimina a quienes escriben en otro idioma que el inglés ni a escritores racializados, y que los sesgos de los detectores de primera generación «no se pueden extrapolar sin más» a una metodología distinta. **Esto choca de frente con González-Patiño (Liang et al. 2023): es la tensión más rica para el artículo.**
+- Límites que admite: le va mucho peor con textos cortos, es fácil burlarlo con un poco de esfuerzo y puede crear una «mentalidad de caza de brujas» (Kelsey Piper).
+- Pangram no cuenta guiones ni «no es X, es Y»: entrena con textos humanos y artificiales sobre los mismos temas y luego reentrena con los casos difíciles (coincide con el Slides). En el caso de *El País* se analizó la novela completa, lo que hace mucho menos probable un falso positivo.
+- La frase con que cierra la nota del 10/11: «me alegra que hayamos pasado de discutir si los detectores funcionan a discutir en qué textos funcionan».
+
+**Lectura estilística (útil para contrastar intuición y detector):**
+- La fórmula «No es X. Es Y» aparece casi treinta veces: «No cura. Sostiene.» «No es pánico. Es urgencia.»
+- «Cuerpo» aparece 86 veces. Predominan la parataxis y las oraciones de cinco palabras o menos: «un piano con una sola tecla».
+- La autora cree que el texto no fue «inventado» por la IA sino «ensamblado, pulido y barnizado por ella». Es la categoría de **texto asistido**, justo la más difícil de decidir.
+- Afirma que con el uso «no consigues olvidar el sonido de su voz». Es la detección por intuición como otra vía.
+
+**Casos comparables:**
+- Thélyson Orélien (francés): se confirmó que usó IA y Éditions du Boréal rompió con él.
+- Jamir Nazir (inglés): el comité mantuvo el premio pese a los indicios. En ninguno de los dos casos el jurado publicó su investigación.
+- Gallimard pasa los borradores finales por Pangram.
+
+**Tesis cultural:** las tres obras premiadas comparten clichés (migración, agua, territorio, mujer; «la naturaleza recuerda»). Para la autora, la IA «vino a literalizar» una literatura identitaria de cartón, el «racismo benevolente» o *soft bigotry of low expectations*.
+
+**Cómo usarlo:** es el **caso testigo ideal para abrir** el artículo. Es reciente, latinoamericano y en español, y reúne todas las preguntas de la nota: si funciona (Pangram contra TextGuard), qué tipo de error importa (falso positivo o negativo), el texto asistido, y quién decide y con qué evidencia (jurados que no publican lo que examinaron). Además, permite poner en diálogo dos posiciones que publicó o citó el ecosistema de 421: detectores sesgados (González-Patiño) frente a detectores confiables (este ensayo).
+
 ### Pendiente o a verificar
 - Cifras y fechas clave antes de publicar: el retiro del clasificador de OpenAI (julio de 2023; se recuerda que detectaba ≈26 % de los textos de IA), Liang et al. y los detalles de la marca de Anthropic (fuente: documentación oficial).
-- ¿Hay estudios recientes (2025-2026) sobre la precisión de Pangram, GPTZero o Turnitin en español?
+- ¿Hay estudios recientes (2025-2026) sobre la precisión de Pangram, GPTZero o Turnitin en español? El ensayo de *Qué vergüenza* enlaza un estudio externo sobre ficción en inglés y la *model card* 4.1 de Pangram: conviene leer ambos.
+- Caso Almadía: ver la nota original de *El País*, el comunicado de Almadía y el artículo de Herrerías. Confirmar el nombre real de la autora del Substack antes de citarla.
 - ¿Usar resultados propios del ejercicio D de la clase como anécdota?
 
 ## 4. Estilo (observado en 421)
